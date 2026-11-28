@@ -1,0 +1,34 @@
+PROJECT WORK DIVISION: INDIAN EV REGISTRATIONS & CHARGING INFRASTRUCTURE DEMAND
+
+Shared Base Contract (Completed Together First):
+- Agree on a common RTO identifier (rto_id), state/RTO names, and coordinate/centroid fields in rto_clean_base.parquet (using a mock file first so both can work in parallel).
+
+----------------------------------------------------------------------
+PERSON A: SPATIAL DEFICIT, CLUSTERING & AUDIT MAP
+----------------------------------------------------------------------
+1. Data & Spatial Features:
+   - Clean Vahan 2W, 3W, and 4W registration counts and OpenChargeMap public charger locations.
+   - Compute geospatial metrics (GeoPandas / PySAL): RTO area (sq km), charger density per 100 sq km, nearest-neighbor charger distance, and the Charging Accessibility Deficit Index (CDI).
+2. ML Model Training:
+   - Train and tune K-Means and HDBSCAN clustering models (evaluated via Silhouette Score and Davies-Bouldin Index) to group RTOs into priority tiers (Critical Deficit, Developing, Balanced, Low Priority).
+   - Train a Random Forest / spatial baseline model to map current spatial deficit patterns.
+3. Dashboard & Outputs:
+   - Export rto_spatial_clusters.parquet.
+   - Build Dashboard Tab 1 (Spatial Deficit & Priority Map) with interactive regional maps and tier summaries.
+
+----------------------------------------------------------------------
+PERSON B: ADOPTION VELOCITY, DEMAND FORECASTING & SIMULATOR
+----------------------------------------------------------------------
+1. Data & Temporal/Segment Features:
+   - Extract historical monthly Vahan registration trends across states/RTOs.
+   - Engineer segment and velocity features: 3-month and 6-month growth rates, 2W/3W commercial vs. 4W personal ratios, and lag features.
+2. ML Model Training:
+   - Train and tune XGBoost and LightGBM regression models (evaluated via R2, RMSE, and MAE) to forecast future charging demand urgency.
+   - Run SHAP analysis to identify key drivers (such as 2W/3W growth velocity vs. existing charger density).
+3. Dashboard & Outputs:
+   - Export rto_demand_forecasts.parquet and trained model artifacts.
+   - Build Dashboard Tab 2 (Demand Forecast & What-If Simulator) with RTO forecast views, SHAP drivers, and a charger-addition impact slider.
+
+----------------------------------------------------------------------
+FINAL INTEGRATION:
+- Merge both tabs into one Streamlit app (app.py) reading from the two output files keyed on rto_id.
