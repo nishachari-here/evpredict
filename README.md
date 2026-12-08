@@ -1,6 +1,6 @@
 # EV Predict
 
-Person A's RTO-level EV urgency pipeline, spatial clustering, and Streamlit heatmap.
+RTO-level EV charging infrastructure analysis: spatial deficit mapping plus adoption-demand forecasting.
 
 ## Set up
 
@@ -16,22 +16,36 @@ py -3.13 -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python.exe person_a.py
+.\.venv\Scripts\python.exe person_b.py
 .\.venv\Scripts\streamlit.exe run app.py
 ```
 
-The pipeline reads `Indian RTO.csv`, `vehicle_registrations_500k.csv`, and
+Person A reads `Indian RTO.csv`, `vehicle_registrations_500k.csv`, and
 `india_ocm_chargers.parquet`. It does not call the OpenChargeMap API or use the
 older charger CSV. It filters battery-electric and plug-in-hybrid registrations,
 aggregates 2W/3W/4W counts by RTO, assigns local OCM stations to the nearest
 geocoded RTO, calculates a relative Charging Deficit Index (CDI), and trains
-feature-based and geographic K-Means/HDBSCAN clusters. Outputs are written to
-the ignored `outputs/` folder:
+feature-based and geographic K-Means/HDBSCAN clusters. Person B reads the monthly
+registration source and joins spatial charger metrics on the normalized `rto_id`.
+Outputs are written to the ignored `outputs/` folder:
 
 - `rto_spatial_clusters.parquet`
 - `cleaned_charging_stations.parquet`
 - `person_a_metrics.json`
 - `rto_geocodes.csv` (persistent Nominatim cache)
 - `artifacts/` with trained model files, including geographic K-Means
+- `rto_demand_forecasts.parquet` with the latest RTO-level three-month forecasts
+- `person_b_metrics.json` with chronological holdout scores and SHAP importances
+- `artifacts/person_b_xgboost.joblib` and `artifacts/person_b_lightgbm.joblib`
+
+Person B engineers monthly 2W/3W/4W counts, 3- and 6-month growth, lag and
+commercial-2W/3W-to-personal-4W features. It tunes XGBoost and LightGBM with
+walk-forward validation, reports R²/RMSE/MAE on a later chronological holdout,
+and exports forecasts from the best holdout model. The Streamlit app has a
+Demand forecast & simulator tab with SHAP drivers and a charger-addition slider.
+The target is the sampled EV registration count over the next three months; it
+is a demand proxy, not observed charging sessions or energy load. As the input
+is a 500k-row sample, forecasts should be treated as relative planning signals.
 
 RTO locations are geocoded from the existing RTO names using OpenStreetMap's
 Nominatim service. Requests are cached and limited to about one per second; the

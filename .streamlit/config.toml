@@ -1,0 +1,79 @@
+[theme]
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "6px"
+buttonRadius = "6px"
+font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+headingFont = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&display=swap"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+metricValueFontSize = "24px"
+metricValueFontWeight = 600
+codeFontSize = "13px"
+headingFontSizes = ["32px", "25px", "19px", "17px", "15px", "13px"]
+headingFontWeights = [700, 600, 600, 600, 500, 500]
+paddingTop = "1rem"
+paddingBottom = "2.5rem"
+
+[theme.light]
+primaryColor = "#137D72"
+backgroundColor = "#F6F8F7"
+secondaryBackgroundColor = "#EAF0ED"
+textColor = "#172A26"
+linkColor = "#137D72"
+borderColor = "#D5E0DB"
+codeBackgroundColor = "#EAF0ED"
+codeTextColor = "#28443D"
+greenColor = "#187A5A"
+redColor = "#C8483D"
+yellowColor = "#B77918"
+orangeColor = "#CA6428"
+blueColor = "#377D9B"
+violetColor = "#78639A"
+grayColor = "#687873"
+chartCategoricalColors = ["#137D72", "#D08028", "#4E7FA8", "#C64F43", "#658D55", "#816B9B", "#B58C3B", "#58716D"]
+chartSequentialColors = ["#F2F8F5", "#DDEDE6", "#C1E0D4", "#9DD1BF", "#75BFA7", "#4DAA91", "#318E79", "#21715F", "#18574A", "#103D34"]
+chartDivergingColors = ["#A94338", "#C75D47", "#DE8B64", "#EFC09A", "#F5E5D2", "#E5EDE8", "#BDD8CB", "#86BDA8", "#4D9986", "#176D62"]
+dataframeBorderColor = "#D5E0DB"
+dataframeHeaderBackgroundColor = "#EAF0ED"
+dataframeHeaderTextColor = "#172A26"
+
+[theme.dark]
+primaryColor = "#E4B75A"
+backgroundColor = "#171B1A"
+secondaryBackgroundColor = "#232A27"
+textColor = "#E8F0EC"
+linkColor = "#E4B75A"
+borderColor = "#39433F"
+codeBackgroundColor = "#252D29"
+codeTextColor = "#E7D7B3"
+greenColor = "#65C89C"
+redColor = "#F07867"
+yellowColor = "#E5B75A"
+orangeColor = "#E78A53"
+blueColor = "#72B5D2"
+violetColor = "#B5A1D4"
+grayColor = "#A1B2AC"
+chartCategoricalColors = ["#62C6AC", "#F0B45C", "#83B8DD", "#F17D6D", "#9ACB78", "#BEA5DF", "#E1CE77", "#94B8AE"]
+chartSequentialColors = ["#103D34", "#18574A", "#21715F", "#318E79", "#4DAA91", "#75BFA7", "#9DD1BF", "#C1E0D4", "#DDEDE6", "#F2F8F5"]
+chartDivergingColors = ["#8F302C", "#B8463B", "#D46653", "#E79877", "#EEC4A7", "#CFDFD7", "#A4CDBB", "#72B39C", "#42917B", "#176D62"]
+dataframeBorderColor = "#31433E"
+dataframeHeaderBackgroundColor = "#233630"
+dataframeHeaderTextColor = "#E8F0EC"
+
+[theme.light.sidebar]
+backgroundColor = "#EEF3F0"
+secondaryBackgroundColor = "#E4ECE8"
+textColor = "#172A26"
+borderColor = "#D5E0DB"
+primaryColor = "#137D72"
+linkColor = "#137D72"
+
+[theme.dark.sidebar]
+backgroundColor = "#1E2421"
+secondaryBackgroundColor = "#272F2B"
+textColor = "#E8F0EC"
+borderColor = "#39433F"
+primaryColor = "#E4B75A"
+linkColor = "#E4B75A"
